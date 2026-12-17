@@ -1,0 +1,254 @@
+! Title: Cookie-Banner ausblenden und Werbe-Leerflächen einklappen (Kai)
+! Description: Kosmetische Filter gegen Cookie- und Consent-Banner gängiger Plattformen (OneTrust, Cookiebot, Usercentrics, Sourcepoint, Didomi, Quantcast, TrustArc, Google Funding Choices, Borlabs, Complianz, CookieYes, Osano, Klaro, consentmanager, etracker, CCM19, Real Cookie Banner u. a.). Blendet nur aus und klappt Werbe-Leerflächen ein, erteilt keine Einwilligung und klickt nichts an.
+! Version: 2026.12.17.2
+! Expires: 7 days
+!
+! Import in uBlock Origin: Dashboard öffnen, Reiter „Filterlisten“, unten „Importieren“ beziehungsweise „Eigene Listen“, diese Datei beziehungsweise ihre URL einfügen und „Änderungen übernehmen“. Lokal importierte Listen aktualisieren sich nicht automatisch; für Updates wäre eine gehostete URL nötig.
+!
+! Grenzen: Eine Filterliste kann die Heuristik und den MutationObserver der Chrome-Erweiterung nur teilweise abbilden. Scroll-Sperren, die Banner auf html/body setzen, lassen sich mit kosmetischen Filtern nicht zuverlässig aufheben; dafür gibt es kein allgemein korrektes Scriptlet, deshalb wird hier keines eingesetzt. Stark angepasste Banner, geschlossene Shadow DOMs und Canvas-Banner können durchrutschen. Ausblenden ist keine Einwilligung; manche Seiten funktionieren ohne Auswahl eingeschränkt.
+
+##use strict
+
+! OneTrust
+###onetrust-consent-sdk
+###onetrust-banner-sdk
+###onetrust-pc-sdk
+##.onetrust-pc-dark-filter
+###ot-sdk-btn-floating
+
+! Cookiebot
+###CybotCookiebotDialog
+###CybotCookiebotDialogBodyUnderlay
+###CookiebotWidget
+##.CybotCookiebotDialogActive
+
+! Usercentrics
+###usercentrics-root
+###usercentrics-cmp-ui
+##uc-cmp-ui
+##[data-testid='uc-default-wall']
+##.uc-banner
+
+! Sourcepoint
+##div[id^='sp_message_container']
+##.sp_message_container
+##iframe[id^='sp_message_iframe']
+##[id^='sp_message_container_']
+
+! Didomi
+###didomi-host
+###didomi-notice
+##.didomi-popup-container
+###didomi-popup
+##.didomi-notice-banner
+
+! Quantcast / IAB TCF
+##.qc-cmp2-container
+###qc-cmp2-container
+##.qc-cmp2-summary-buttons
+###iab-consent-dialog
+##.iab-consent-dialog
+
+! TrustArc
+###truste-consent-track
+###truste-consent-content
+##.truste_overlay
+###consent_blackbar
+###truste-consent-button
+
+! Google Funding Choices / AdSense
+##.fc-consent-root
+##.fc-dialog-overlay
+##.fc-dialog-container
+##div[class^='fc-'][class*='consent']
+
+! Borlabs Cookie (WordPress)
+###BorlabsCookieBox
+##.BorlabsCookie
+###borlabs-cookie
+
+! Complianz (WordPress)
+###cmplz-cookiebanner-container
+##.cmplz-cookiebanner
+##.cmplz-manage-consent-container
+
+! CookieYes / Cookie Law Info
+##.cky-consent-container
+##.cky-overlay
+###cky-consent
+###cookie-law-info-bar
+##.cli-modal-backdrop
+###cliSettingsPopup
+
+! Osano
+##.osano-cm-window
+##.osano-cm-dialog
+##.osano-cm-widget
+
+! Klaro
+##.klaro .cookie-modal
+##.klaro .cookie-notice
+###klaro
+
+! consentmanager.net
+###cmpbox
+###cmpbox2
+##.cmpbox
+###cmpwrapper
+##.cmpboxBG
+
+! etracker
+###et-consent-wrapper
+##.et-consent
+
+! CCM19
+###ccm-widget
+##.ccm-root
+##[id^='ccm-']
+
+! Real Cookie Banner (WordPress)
+##.rcb-banner
+###real-cookie-banner
+##.real-cookie-banner
+
+! Weitere verbreitete CMPs und Plugins
+###cookieConsent
+###cookie-consent
+##.cookie-consent
+###cookieBanner
+###cookie-banner
+##.cookie-banner
+###cookieNotice
+###cookie-notice
+##.cookie-notice
+###cookieBar
+##.cookie-bar
+###cookiebar
+##.cookiebar
+###gdpr-banner
+##.gdpr-banner
+###gdpr-consent
+##.gdpr-consent
+###privacy-banner
+##.privacy-banner
+###consent-banner
+##.consent-banner
+###consent-dialog
+##.consent-dialog
+###consent-popup
+##.consent-popup
+###cookie-popup
+##.cookie-popup
+###cookie-modal
+##.cookie-modal
+###cookie-overlay
+##.cookie-overlay
+###consent-overlay
+##.consent-overlay
+###eu-cookie
+##.eu-cookie
+###eupopup
+##.eupopup-container
+##.cc-window
+##.cc-banner
+##.cc-overlay
+###termly-code-snippet-support
+##.termly-consent-banner
+###iubenda-cs-banner
+##.iubenda-cs-container
+###axeptio_overlay
+###axeptio_main_button
+##.tarteaucitronRoot
+###tarteaucitronAlertBig
+###cookiescript_injected
+###cookiescript_badge
+##.hs-cookie-notification-position-bottom
+###hs-eu-cookie-confirmation
+##.wpcc-container
+##.wpcc-banner
+###moove_gdpr_cookie_info_bar
+###moove_gdpr_cookie_modal
+##.pum-overlay[data-cookie]
+###gdpr-cookie-message
+##.cookie-notice-container
+###cn-notice-text
+##.js-cookie-consent
+###js-cookie-consent
+##[data-cookie-consent]
+##[data-consent-banner]
+##[aria-label*='cookie' i][role='dialog']
+##[aria-label*='consent' i][role='dialog']
+##[aria-label*='Einwilligung' i][role='dialog']
+##[aria-describedby*='cookie' i][role='alertdialog']
+
+! Riskante generische Muster, bewusst deaktiviert, weil sie normale Seiteninhalte treffen können.
+! Bei Bedarf einzeln aktivieren, indem das führende ! entfernt wird.
+! ##[id*="cookie" i]
+! ##[class*="cookie" i]
+! ##[id*="consent" i]
+! ##[class*="consent" i]
+! ##[id*="gdpr" i]
+! ##[class*="gdpr" i]
+
+! Werbe-Leerflächen einklappen
+! Bekannte Werbe-Container, die nach blockierter Werbung als große
+! Leerfläche oder Platzhalter stehen bleiben.
+##[id^="div-gpt-ad"]
+##ins.adsbygoogle
+##.adsbygoogle
+##.ad-container
+##.ad-slot
+##.ad-wrapper
+##.ad-banner
+##.ad-box
+##.adunit
+##.ad-unit
+##[data-ad-slot]
+##[data-ad-client]
+##.werbung-container
+##.werbe-container
+##.anzeige-container
+##.werbung
+##.anzeige
+###werbung
+###anzeige
+##.taboola
+##[id^="taboola-"]
+##.trc_related_container
+##.outbrain
+##.OUTBRAIN
+##.mgid
+##[id^="mgid-"]
+##.revcontent
+##iframe[src*="doubleclick.net"]
+##iframe[src*="googlesyndication"]
+##iframe[id^="google_ads_iframe"]
+##[id^="google_ads_iframe"]
+##.dfp-ad
+##.gpt-ad
+##.ad-placeholder
+##.advertisement
+##.advertising
+##[aria-label="Werbung"]
+##[aria-label="Advertisement"]
+
+! Eltern-Container, die nur Werbung enthalten, komplett einklappen.
+##div:has(> [id^="div-gpt-ad"])
+##div:has(> ins.adsbygoogle)
+##div:has(> iframe[id^="google_ads_iframe"])
+##section:has(> [id^="div-gpt-ad"])
+##aside:has(> ins.adsbygoogle)
+
+! Reservierte Höhen zurücksetzen, wo der Container selbst bleiben muss.
+##.ad-wrapper:style(height:0!important;min-height:0!important)
+##.ad-container:style(height:0!important;min-height:0!important)
+##[data-ad-slot]:style(height:0!important;min-height:0!important)
+
+! Grenze: Reserviert eine Seite den Platz über ihr eigenes Layout, etwa
+! feste Grid-Zeilen oder Abstände um den Container, hilft nur ein
+! seitenbezogener Filter über uBlocks Elementauswahl (Pipette).
+! Riskante generische Muster, bewusst deaktiviert: Sie treffen auch
+! "download", "header" und echte Inhalte.
+! ##[class*="ad-"]
+! ##[id*="ad-"]
+! ##[class*="advert"]
