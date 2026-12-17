@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Cookie-Banner ausblenden</title>
+<style>
+  body { font-family: system-ui, sans-serif; width: 280px; margin: 0; padding: 16px; color: #1c1c1e; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { font-size: 12.5px; line-height: 1.45; color: #555; margin: 8px 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid #e5e5e5; }
+  .row span { font-size: 13.5px; }
+  .host { font-size: 12px; color: #777; word-break: break-all; }
+  input[type="checkbox"] { width: 18px; height: 18px; accent-color: #b7791f; }
+  .count strong { font-size: 20px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1c1e; color: #f2f2f2; }
+    p, .host { color: #aaa; }
+    .row { border-top-color: #333; }
+  }
+</style>
+</head>
+<body>
+  <h1>Cookie-Banner ausblenden</h1>
+  <p>Ausblenden ist keine Einwilligung. Es wird nichts angeklickt. Manche Seiten funktionieren ohne Auswahl nur eingeschränkt.</p>
+  <div class="row"><span>Banner ausgeblendet</span><strong id="count">0</strong></div>
+  <div class="row"><span>Werbe-Leerflächen eingeklappt</span><strong id="collapse-count">0</strong></div>
+  <div class="row"><span>Überall aktiv</span><input type="checkbox" id="global"></div>
+  <div class="row"><span>Werbe-Leerflächen einklappen</span><input type="checkbox" id="collapse"></div>
+  <div class="row">
+    <span>Auf dieser Website aktiv<br><span class="host" id="host"></span></span>
+    <input type="checkbox" id="site">
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

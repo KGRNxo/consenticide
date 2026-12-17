@@ -1,7 +1,8 @@
 ! Title: Cookie-Banner ausblenden und Werbe-Leerflächen einklappen (Kai)
 ! Description: Kosmetische Filter gegen Cookie- und Consent-Banner gängiger Plattformen (OneTrust, Cookiebot, Usercentrics, Sourcepoint, Didomi, Quantcast, TrustArc, Google Funding Choices, Borlabs, Complianz, CookieYes, Osano, Klaro, consentmanager, etracker, CCM19, Real Cookie Banner u. a.). Blendet nur aus und klappt Werbe-Leerflächen ein, erteilt keine Einwilligung und klickt nichts an.
-! Version: 2026.12.17.2
+! Version: 2026.12.17.3
 ! Expires: 7 days
+! Homepage: https://github.com/KGRNxo/consenticide
 !
 ! Import in uBlock Origin: Dashboard öffnen, Reiter „Filterlisten“, unten „Importieren“ beziehungsweise „Eigene Listen“, diese Datei beziehungsweise ihre URL einfügen und „Änderungen übernehmen“. Lokal importierte Listen aktualisieren sich nicht automatisch; für Updates wäre eine gehostete URL nötig.
 !
